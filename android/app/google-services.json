@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "1021015562464",
+    "project_id": "jay-shree-ram-computer-c-38d86",
+    "storage_bucket": "jay-shree-ram-computer-c-38d86.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1021015562464:android:633eac513175f755a71885",
+        "android_client_info": {
+          "package_name": "com.jsrc.jsrc_exam_manager"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBNZcwPyo3OAJpX7cFr-2TnP5UPpha9M40"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1021015562464:android:61d93043a6a98bcda71885",
+        "android_client_info": {
+          "package_name": "com.jsrc.jsrc_smart_attendance"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBNZcwPyo3OAJpX7cFr-2TnP5UPpha9M40"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
