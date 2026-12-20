@@ -1,16 +1,24 @@
-name: Build JSRC Smart Attendance APK
+name: JSRC Smart Attendance APK
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: jsrc-apk-build
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
 
     steps:
-      - name: Checkout source
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Java
@@ -18,6 +26,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+          cache: gradle
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -26,11 +35,24 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Get dependencies
+      - name: Get Flutter dependencies
         run: flutter pub get
 
-      - name: Build APK
-        run: flutter build apk --release --target-platform android-arm64
+      - name: Build APK with retry
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            echo "APK Build attempt $attempt of 3"
+            if flutter build apk --release --target-platform android-arm64; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Build failed. Waiting 30 seconds before retry..."
+              sleep 30
+            fi
+          done
+          echo "All 3 build attempts failed."
+          exit 1
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
@@ -38,3 +60,4 @@ jobs:
           name: JSRC-Smart-Attendance-APK
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
+          retention-days: 7
